@@ -1,10 +1,14 @@
 [spdlog]: https://github.com/gabime/spdlog/tree/7f8a61e79d154dcc7836dfb850ec308ad1c10908
 [premake]: https://github.com/premake/premake-core/releases
+
+[p_helloworld]: https://github.com/BigHug-yt/Benga/wiki/%22Hello-World%22-project
 # Welcome to the Benga wiki!
 
 The Benga game engine is an engine written to make games (wow). It is also a longtime project that I will continue to work on even when the main features and structures are implemented. During its late development it should also be usable to write games (wow again), with little to no changing code when the engine itself gets an update.
 
 On this wiki, the inner workings of the engine will be explained, and when features are added, the wiki will be updated. The wiki will probably follow a similar structure as the actual commits on the engine (f.e. starting with the entry point).
+
+If you just want to start making a game. You can checkout this [hello world project][p_helloworld].
 
 #### Origins:
 During the development of the engine, I took a lot of inspiration from [TheChernos Hazel Engine](https://github.com/TheCherno/Hazel), so if the stucture and code looks (very) familiar to his, that's why. I learned how to program in c++ from his [youtube channel](https://www.youtube.com/c/TheChernoProject) and when I started this project I didn't know any other way to do build a game engine.
@@ -49,3 +53,24 @@ For now, as this engine is still in early development, there is not much for the
 A game is just a video when you have no interaction with the player, so we need user input, any press on your keyboard or movement of the mouse, is called an "event". For now, every event is "blocking", meaning it stops the program to handle the event, f.e.: User presses the w -> program is interrupted and handles the event -> program continues (and perhaps the player moved its position forwards).
 
 Other events can come from the application itself, like a window resize, movement or deletion. These events also need to be handled, but most of the time, you will direct this to the event dispatcher, that will take care of processing and answering the app.
+
+### Precompiled headers
+In Bengas pch, the following libraries are included:
+```C++
+#include <iostream>
+#include <memory>
+#include <utility>
+#include <algorithm>
+#include <functional>
+
+#include <string>
+#include <sstream>
+#include <vector>
+#include <unordered_map>
+#include <unordered_set>
+
+#ifdef BG_PLATFORM_WINDOWS
+	#include <Windows.h>
+#endif
+```
+This is great for compile time and is also a central place for the include libraries (you don't need to include them anywhere else).
