@@ -11,7 +11,7 @@ On this wiki, the inner workings of the engine will be explained, and when featu
 If you just want to start making a game. You can checkout this [hello world project][p_helloworld].
 
 #### Origins:
-During the development of the engine, I took a lot of inspiration from [TheChernos Hazel Engine](https://github.com/TheCherno/Hazel), so if the stucture and code looks (very) familiar to his, that's why. I learned how to program in c++ from his [youtube channel](https://www.youtube.com/c/TheChernoProject) and when I started this project I didn't know any other way to do build a game engine.
+During the development of the engine, I took a lot of inspiration from [TheChernos Hazel Engine](https://github.com/TheCherno/Hazel), so if the stucture and code looks (very) familiar to his, that's why. I learned how to program in c++ from his [youtube channel](https://www.youtube.com/c/TheChernoProject) and when I started this project I didn't know any other way to build a game engine.
 
 #### Libraries:
 * [spdlog][spdlog] is used for the logging system.\
