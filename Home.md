@@ -1,5 +1,6 @@
 [spdlog]: https://github.com/gabime/spdlog/tree/7f8a61e79d154dcc7836dfb850ec308ad1c10908
 [premake]: https://github.com/premake/premake-core/releases
+[GLFW]: https://github.com/TheCherno/GLFW
 
 [p_helloworld]: https://github.com/BigHug-yt/Benga/wiki/%22Hello-World%22-project
 # Welcome to the Benga wiki!
@@ -17,6 +18,9 @@ During the development of the engine, I took a lot of inspiration from [TheChern
 * [spdlog][spdlog] is used for the logging system.\
 May be replaced in the future.
 * [premake][premake] is responsible for the project setup, linking the engine and libraries and is amazing to work with.\
+Will not be replaced in the future.
+* [GLFW][GLFW] is a multi-platform library for OpenGL.\
+Comes from TheChernos adaptation.\
 Will not be replaced in the future.
 
 
@@ -41,6 +45,7 @@ BG_INFO(...);
 BG_WARN(...);
 BG_ERROR(...);
 BG_FATAL(...);
+BG_ASSERT(x, ...); //x is a boolean, when true, the program will crash and display the assert message.
 ```
 The library used is [spdlog][spdlog], but may be replaced in the future by something of my own. For now, I am very happy with it.
 
@@ -69,8 +74,22 @@ In Bengas pch, the following libraries are included:
 #include <unordered_map>
 #include <unordered_set>
 
+#include "Benga/Log.h"
+
 #ifdef BG_PLATFORM_WINDOWS
 	#include <Windows.h>
 #endif
 ```
 This is great for compile time and is also a central place for the include libraries (you don't need to include them anywhere else).
+
+### The Window
+You acces the window of your application using ```GetWindow()``` from where you have acces to the following functions:
+```
+unsigned int GetWidth();
+unsigned int GetHeight();
+void SetVSync(bool enabled);
+bool IsVSync();
+```
+### Layers and the LayerStack
+A layer is a place where you can render stuff and handle events, layers can overlap each other and are basically an application on their own. Most of the time I only use 1.
+You can either use ```PushLayer(Layer* layer)``` or ```PushOverlay(Layer* overlay)``` to add a layer to the layerstack of your application. That will render them back to front.
