@@ -12,9 +12,10 @@ On this wiki, the inner workings of the engine will be explained, and when featu
 If you just want to start making a game. You can checkout this [hello world project][p_helloworld].
 
 #### Origins:
-During the development of the engine, I took a lot of inspiration from [TheChernos Hazel Engine](https://github.com/TheCherno/Hazel), so if the stucture and code looks (very) familiar to his, that's why. I learned how to program in c++ from his [youtube channel](https://www.youtube.com/c/TheChernoProject) and when I started this project I didn't know any other way to build a game engine.
+This game engine was built by following [TheChernos Game Engine Series](https://www.youtube.com/watch?v=JxIZbV_XjAs&list=PLlrATfBNZ98dC-V-N3m0Go4deliWHPFwT), where he builts his game engine [Hazel](https://github.com/TheCherno/Hazel). So if Bengas code looks very similar to Hazels, that's why.\
+I learned how to program in c++ from his [youtube channel](https://www.youtube.com/c/TheChernoProject) and when I started this project I didn't know any other way to build a game engine.
 
-#### Libraries:
+#### Libraries (outdated):
 * [spdlog][spdlog] is used for the logging system.\
 May be replaced in the future.
 * [premake][premake] is responsible for the project setup, linking the engine and libraries and is amazing to work with.\
